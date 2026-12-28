@@ -1,27 +1,126 @@
-# Vendas, metas e prejuízo em um e-commerce
+# Análise de Vendas, Metas e Prejuízos em um E-commerce
 
-Projeto com SQL e Python usando três bases do Kaggle: pedidos, itens e metas de vendas (abril/2018 a março/2019).
+Projeto de análise de dados desenvolvido para investigar o desempenho comercial de um e-commerce, identificar padrões relacionados à ocorrência de prejuízos e avaliar a possibilidade de antecipar resultados negativos por meio de Machine Learning.
 
-## Perguntas
-- A empresa bateu as metas?
-- Onde ela perdeu dinheiro?
-- Dá para prever se um item vai dar prejuízo?
+O trabalho integra três bases de dados distintas, utilizando **MySQL** para limpeza, transformação e relacionamento das informações e **Python** para análise exploratória, visualização e construção de modelos preditivos.
 
-## Etapas
-1. **MySQL:** limpeza, conversão de datas, JOIN e views.
-2. **Python:** análise e gráficos com pandas e matplotlib.
-3. **Modelo:** classificação com scikit-learn.
+## Objetivos do projeto
 
-## Principais resultados
-- Vendas de cerca de 431 mil contra meta de 436 mil; a meta foi batida em 5 dos 12 meses.
-- Prejuízo em todos os meses de abril a setembro e lucro de outubro a março.
-- Tables e Electronic Games foram as únicas subcategorias com prejuízo.
-- O modelo acertou 80% no teste, mas uma regra usando só o mês acerta 79%.
+O objetivo foi transformar dados comerciais em informações que pudessem auxiliar a empresa na compreensão de seu desempenho e na identificação de oportunidades de melhoria.
 
-## Limitações
-Há apenas um ano de dados e a base não traz desconto nem custo dos produtos.
+A análise foi orientada pelas seguintes perguntas de negócio:
 
-## Arquivos
-- `Analise_vendas.sql`: comandos do MySQL
-- `Resultado_vendas.ipynb`: análise e modelo
-- `base_vendas.csv` e `vendas_x_meta.csv`: dados usados no notebook
+1. O e-commerce conseguiu atingir suas metas mensais de vendas?
+2. Quais períodos apresentaram prejuízo?
+3. Quais categorias e subcategorias concentraram resultados negativos?
+4. É possível identificar itens com maior probabilidade de gerar prejuízo utilizando Machine Learning?
+
+## Tecnologias utilizadas
+
+| Tecnologia | Aplicação |
+|---|---|
+| MySQL | Limpeza, transformação, integração e consultas SQL |
+| Python | Análise e manipulação dos dados |
+| Pandas | Tratamento e exploração das bases |
+| Matplotlib | Visualização dos resultados |
+| Scikit-learn | Construção e avaliação dos modelos de Machine Learning |
+| Jupyter Notebook | Desenvolvimento e documentação das análises |
+
+## Bases de dados e integração
+
+Foram utilizadas três bases de dados disponibilizadas no Kaggle:
+
+- **List of Orders:** informações sobre pedidos, clientes e localização.
+- **Order Details:** informações sobre os itens vendidos, quantidades, valores e lucros.
+- **Sales Target:** metas comerciais estabelecidas para os períodos analisados.
+
+As bases foram importadas para o MySQL, onde foram realizadas etapas de preparação e integração.
+
+Entre os procedimentos realizados estão:
+
+- Verificação e tratamento dos dados.
+- Conversão de tipos de dados, incluindo datas.
+- Relacionamento das tabelas por meio de chaves em comum.
+- Utilização de consultas SQL com JOIN.
+- Agregações para análise de vendas, metas e resultados financeiros.
+- Criação de views para organizar consultas e facilitar a análise.
+
+## Análise exploratória e principais descobertas
+
+Após a integração das bases, foi realizada uma análise exploratória para compreender o comportamento das vendas e dos resultados financeiros.
+
+### 1. Desempenho em relação às metas
+
+O volume total de vendas foi de aproximadamente **R$ 431 mil**, enquanto a meta acumulada no período foi de aproximadamente **R$ 436 mil**.
+
+A análise mensal permitiu identificar os períodos em que o desempenho comercial ficou acima ou abaixo das metas estabelecidas.
+
+### 2. Comportamento mensal do lucro
+
+Foi identificado um padrão importante na evolução dos resultados:
+
+- De abril a setembro, a operação apresentou resultados negativos.
+- De outubro a março, os resultados mensais passaram a ser positivos.
+
+Esse comportamento indica uma diferença relevante entre os períodos e merece atenção em uma investigação sobre os fatores associados à rentabilidade.
+
+### 3. Categorias e subcategorias
+
+A análise por categoria mostrou diferenças de rentabilidade entre os grupos de produtos.
+
+Na análise por subcategoria, foram identificados dois grupos com resultado negativo:
+
+- Tables: aproximadamente -R$ 4.011.
+- Electronic Games: aproximadamente -R$ 1.236.
+
+Esses resultados ajudam a direcionar investigações mais específicas sobre a composição dos custos, preços e condições comerciais desses produtos.
+
+## Machine Learning: previsão de itens com prejuízo
+
+Além da análise descritiva, foi desenvolvido um modelo de classificação com o objetivo de identificar itens associados a resultados financeiros negativos.
+
+A variável-alvo foi definida a partir do lucro:
+
+- **0:** item sem prejuízo.
+- **1:** item com prejuízo.
+
+### Preparação e modelagem
+
+Foram utilizadas variáveis relacionadas às características dos pedidos e dos produtos, incluindo categoria, subcategoria, estado, quantidade, valor e mês da venda.
+
+O desenvolvimento envolveu:
+
+- Separação entre variáveis preditoras e variável-alvo.
+- Pré-processamento de variáveis categóricas e numéricas.
+- Utilização de OneHotEncoder e StandardScaler.
+- Construção de pipelines com Scikit-learn.
+- Comparação entre Dummy Classifier, Regressão Logística e Random Forest.
+- Avaliação por validação cruzada.
+- Análise de importância das variáveis.
+
+### Resultado do modelo
+
+O Random Forest apresentou o melhor resultado entre os modelos avaliados.
+
+| Métrica | Resultado no teste |
+|---|---:|
+| Acurácia | 80,22% |
+| Precisão — classe de prejuízo | 68% |
+| Recall — classe de prejuízo | 77% |
+| F1-score — classe de prejuízo | 72% |
+
+O modelo identificou aproximadamente 77% dos itens que realmente apresentaram prejuízo no conjunto de teste.
+
+A análise de importância das variáveis também evidenciou a relevância do mês da venda para as previsões.
+
+**Interpretação:** os resultados indicam que os dados possuem padrões associados à ocorrência de prejuízos. Entretanto, o desempenho preditivo precisa ser interpretado considerando as características e limitações da base utilizada.
+
+## Conclusões
+
+O projeto permitiu investigar diferentes dimensões do desempenho comercial, desde o acompanhamento das metas até a identificação de produtos e períodos associados a resultados negativos.
+
+Entre os principais aprendizados, destacam-se:
+
+- A importância de integrar diferentes fontes de dados para construir uma visão mais completa do negócio.
+- A utilização de SQL para preparar e relacionar informações antes da análise.
+- O papel da
