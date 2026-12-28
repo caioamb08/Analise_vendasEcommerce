@@ -162,6 +162,14 @@ Bases disponibilizadas no Kaggle:
 - Order Details
 - Sales Target
 
+## Limitações do projeto
+
+A análise utiliza dados referentes ao período de abril de 2018 a março de 2019. Portanto, os resultados e padrões identificados representam exclusivamente o comportamento observado nessa base.
+
+O modelo foi avaliado por meio de uma divisão aleatória entre treinamento e teste, mantendo a distribuição das classes. Dessa forma, suas métricas representam o desempenho na classificação de registros dessa amostra.
+
+Como o mês da venda apresentou relevância na previsão, uma avaliação temporal adicional poderia ser utilizada para investigar o desempenho do modelo em períodos posteriores aos utilizados no treinamento.
+
 ## Considerações finais
 
 Este projeto foi desenvolvido com foco na resolução de um problema empresarial, combinando análise de dados, manipulação de bancos relacionais e técnicas de Machine Learning.
