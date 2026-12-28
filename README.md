@@ -123,4 +123,47 @@ Entre os principais aprendizados, destacam-se:
 
 - A importância de integrar diferentes fontes de dados para construir uma visão mais completa do negócio.
 - A utilização de SQL para preparar e relacionar informações antes da análise.
-- O papel da
+- O papel da análise exploratória na identificação de padrões e oportunidades de investigação.
+- A aplicação de Machine Learning para explorar a possibilidade de antecipar situações de prejuízo.
+- A importância de avaliar modelos considerando mais de uma métrica, especialmente quando o objetivo envolve identificar resultados negativos.
+
+## Limitações do projeto
+
+Algumas limitações precisam ser consideradas na interpretação dos resultados:
+
+- A base contempla aproximadamente um ano de operações, limitando a análise de padrões sazonais de longo prazo.
+- Não estão disponíveis informações detalhadas sobre descontos e custos individuais dos produtos.
+- A influência do mês nas previsões indica a necessidade de investigar a estabilidade do modelo em períodos futuros.
+- A avaliação realizada com divisão aleatória dos dados não substitui uma validação temporal, que seria mais adequada para simular previsões de meses ainda não observados.
+
+## Estrutura do repositório
+
+```text
+Analise_vendasEcommerce/
+│
+├── Dados_originais/
+│
+├── Analise_vendas.sql
+│
+├── Resultado_vendas.ipynb
+│
+├── base_vendas.csv
+│
+├── vendas_x_meta.csv
+│
+└── README.md
+```
+
+## Fonte dos dados
+
+Bases disponibilizadas no Kaggle:
+
+- List of Orders
+- Order Details
+- Sales Target
+
+## Considerações finais
+
+Este projeto foi desenvolvido com foco na resolução de um problema empresarial, combinando análise de dados, manipulação de bancos relacionais e técnicas de Machine Learning.
+
+Mais do que construir um modelo preditivo, o objetivo foi compreender o comportamento comercial da empresa, identificar pontos de atenção e transformar os dados disponíveis em informações relevantes para a tomada de decisão.
