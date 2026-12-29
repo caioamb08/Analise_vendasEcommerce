@@ -60,7 +60,7 @@ Após essa etapa, os dados integrados foram utilizados nas análises desenvolvid
 
 ### 1. Vendas em relação às metas
 
-O volume total de vendas no período foi de aproximadamente **R$ 431 mil**, enquanto a soma das metas comerciais foi de aproximadamente **R$ 436 mil**.
+O volume total de vendas no período foi de aproximadamente **431 mil**, enquanto a soma das metas comerciais foi de aproximadamente **436 mil**.
 
 A comparação mensal permitiu observar a evolução do desempenho comercial em relação aos objetivos estabelecidos, em vez de considerar apenas o resultado acumulado.
 
@@ -79,16 +79,16 @@ A análise por categoria mostrou diferenças nos resultados financeiros:
 
 | Categoria | Vendas aproximadas | Lucro aproximado |
 |---|---:|---:|
-| Clothing | R$ 139.054 | R$ 11.163 |
-| Electronics | R$ 165.267 | R$ 10.494 |
-| Furniture | R$ 127.181 | R$ 2.298 |
+| Clothing | 139.054 | 11.163 |
+| Electronics | 165.267 | 10.494 |
+| Furniture | 127.181 | 2.298 |
 
 Na análise por subcategoria, dois grupos apresentaram prejuízo:
 
 | Subcategoria | Resultado aproximado |
 |---|---:|
-| Tables | -R$ 4.011 |
-| Electronic Games | -R$ 1.236 |
+| Tables | -4.011 |
+| Electronic Games | -1.236 |
 
 Esses resultados mostram que volume de vendas e rentabilidade não devem ser analisados isoladamente. As subcategorias identificadas podem ser priorizadas em investigações sobre preços, custos e condições comerciais.
 
@@ -137,7 +137,9 @@ O **Random Forest** apresentou o melhor resultado entre os modelos avaliados.
 
 O recall de **77%** indica que o modelo identificou aproximadamente 77% dos itens que realmente pertenciam à classe de prejuízo no conjunto de teste. A precisão de **68%** indica que, entre os itens classificados pelo modelo como prejuízo, 68% eram efetivamente dessa classe.
 
-A análise de importância das variáveis apontou o **mês da venda** como um dos fatores relevantes para as previsões. Esse resultado reforça a necessidade de interpretar o modelo considerando o período limitado da base e a possibilidade de mudanças no comportamento das vendas.
+Para comparação, uma regra simples (considerar prejuízo em toda venda de abril a setembro) acerta **79,11%** no mesmo teste, contra **80,22%** do Random Forest. Ou seja, o modelo acrescenta pouco além do mês da venda.
+
+A análise de importância das variáveis apontou o **mês da venda** como o fator mais importante, com grande distância para os demais. Esse resultado reforça a necessidade de interpretar o modelo considerando o período limitado da base e a possibilidade de mudanças no comportamento das vendas.
 
 ### Interpretação dos resultados
 
@@ -153,7 +155,7 @@ Os principais pontos identificados foram:
 - O comportamento mensal do lucro mudou entre os dois semestres analisados.
 - As subcategorias Tables e Electronic Games apresentaram resultados negativos.
 - O Random Forest identificou aproximadamente 77% dos registros com prejuízo no conjunto de teste.
-- O mês da venda teve relevância para o resultado do modelo.
+- O mês da venda foi a informação mais importante para o modelo, que superou por pouco uma regra baseada apenas nele (80,22% contra 79,11%).
 
 Do ponto de vista do negócio, os resultados podem orientar investigações mais detalhadas sobre a rentabilidade de produtos, a evolução dos resultados ao longo do ano e os fatores associados à ocorrência de prejuízos.
 
